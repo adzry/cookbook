@@ -1,0 +1,41 @@
+{
+  "name": "sentinel-x",
+  "version": "5.0.0",
+  "description": "SENTINEL-X Supreme Global Intelligence Monitoring Platform",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "services/*"
+  ],
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "start": "turbo start",
+    "test": "turbo test",
+    "lint": "turbo lint",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "clean": "turbo clean && rm -rf node_modules",
+    "setup": "node infrastructure/scripts/setup.js",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "docker:build": "docker-compose build",
+    "k8s:deploy": "kubectl apply -k infrastructure/kubernetes/overlays/production",
+    "k8s:delete": "kubectl delete -k infrastructure/kubernetes/overlays/production",
+    "deploy:local": "bash infrastructure/scripts/deploy-local.sh",
+    "deploy:prod": "bash infrastructure/scripts/deploy-prod.sh"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "turbo": "^2.0.0",
+    "typescript": "^5.3.0",
+    "prettier": "^3.1.0",
+    "eslint": "^8.55.0"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  }
+}
